@@ -49,10 +49,13 @@ def conf_trunk_ports(name, params, interfaces):
             connection.send_config_set([f'{intf}', 'switchport trunk encapsulation dot1q', 'switchport mode trunk',
                                         'no nego'])
             output= connection.send_command(f'show {intf} switchport')
+            print(connection.send_command('show int tr'))
             if 'Operational Mode: trunk' in output:
                 print(f'port {intf} is trunk')
             else:
                 print(f'{intf} is not trunk.')
+            
+        
         connection.save_config()
         print(f'Configuration Saved On {name}.')
     except Exception as e :
