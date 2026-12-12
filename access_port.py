@@ -15,12 +15,12 @@ SW_list = {
                  'password': PASSWORD,
                  'secret': SECRET},
     'SW-3': {'device_type': 'cisco_ios',
-                 'host': '192.168.1.30',
+                 'host': '192.168.1.253',
                  'username': USERNAME,
                  'password': PASSWORD,
                  'secret': SECRET},
     'SW-4': {'device_type': 'cisco_ios',
-                 'host': '192.168.1.40',
+                 'host': '192.168.1.254',
                  'username': USERNAME,
                  'password': PASSWORD,
                  'secret': SECRET},
@@ -49,7 +49,7 @@ def conf_trunk_ports(name, params, interfaces):
             connection.send_config_set([f'{intf}', 'switchport mode access', 'spanning-tree portfast',])
             output= connection.send_command(f'show running {intf} ')
             if 'spanning-tree portfast edge' in output:
-                print(f'portfast is enabeld')
+                print(f'portfast is enabeld on {intf}')
             else:
                 print('portfast is disabeld.')
         connection.save_config()
