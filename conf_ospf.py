@@ -1,29 +1,5 @@
 from netmiko import ConnectHandler
-USERNAME=  'admin'
-PASSWORD= 'pass'
-SECRET= 'pass'
-
-router_list= {
-    'R-1':{'device_type': 'cisco_ios',
-           'host': '192.168.1.101',
-           'username': USERNAME,
-           'password': PASSWORD,
-           'secret': SECRET},
-    'R-2':{'device_type': 'cisco_ios',
-               'host': '192.168.1.102',
-               'username': USERNAME,
-               'password': PASSWORD,
-               'secret': SECRET}
-}
-router_commands= {
-    'R-1':['router ospf 1', 'router-id 1.1.1.1'],
-    'R-2':['router ospf 1', 'router-id 2.2.2.2']
-}
-intfs= 'interface gi 2/0'
-ip_add= {'R-1': [intfs, 'no shutdown', 'ip address 10.0.0.1 255.255.255.0'],
-         'R-2': [intfs, 'no shutdown', 'ip address 10.0.0.2 255.255.255.0']}
-
-
+from devices import router_list, router_commands, ip_add, intfs
 def conf_ospf(name, params, interfaces):
     connection = None
     try:
