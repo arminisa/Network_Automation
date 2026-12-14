@@ -1,6 +1,13 @@
-USERNAME=  'admin'
-PASSWORD= 'pass'
-SECRET= 'pass'
+import os
+from dotenv import load_dotenv
+load_dotenv()
+USERNAME= os.getenv('USERNAME')
+PASSWORD= os.getenv('PASSWORD')
+SECRET= os.getenv('SECRET')
+
+if not all([USERNAME, PASSWORD, SECRET]):
+    raise ValueError("Missing credentials in .env file")
+
 router_list= {
     'R-1':{'device_type': 'cisco_ios',
            'host': '192.168.1.101',
@@ -17,14 +24,10 @@ router_commands= {
     'R-1':['router ospf 1', 'router-id 1.1.1.1'],
     'R-2':['router ospf 1', 'router-id 2.2.2.2']}
 
-intfs= 'interface gi 2/0'
+interface = 'interface gi 2/0'
 
-ip_add= {'R-1': [intfs, 'no shutdown', 'ip address 10.0.0.1 255.255.255.252'],
-         'R-2': [intfs, 'no shutdown', 'ip address 10.0.0.2 255.255.255.252']}
-
-intfs= 'interface gi 2/0'
-ip_add= {'R-1': [intfs, 'no shutdown', 'ip address 10.0.0.1 255.255.255.0'],
-         'R-2': [intfs, 'no shutdown', 'ip address 10.0.0.2 255.255.255.0']}
+ip_add= {'R-1': [interface, 'no shutdown', 'ip address 10.0.0.1 255.255.255.252'],
+         'R-2': [interface, 'no shutdown', 'ip address 10.0.0.2 255.255.255.252']}
 
 SW_list = {
     'SW-1': {'device_type': 'cisco_ios',
@@ -51,7 +54,7 @@ SW_list = {
 SW3_commands = ['ip routing',
                 'interface vlan 1',
                 'no shutdown',
-                'ip address 192.168.1.253 255.255.255.255.0',
+                'ip address 192.168.1.253 255.255.255.0',
                 'standby 1 ip 192.168.1.250',
                 'standby 1 priority 150',
                 'standby 1 preempt',

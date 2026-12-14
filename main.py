@@ -19,7 +19,8 @@ def main():
         run_hsrp()
 
         print('Configuring Phase 4 of 4 (OSPF)')
-        run_ospf
+        run_ospf()
+        
         print('All of the phase are successfully configured')
         print('='*80)
     except Exception as e :

@@ -14,9 +14,9 @@ def conf_access_ports(name, params, interfaces):
             connection.send_config_set([f'interface {intf}', 'switchport mode access', 'spanning-tree portfast',])
             output= connection.send_command(f'show running interface {intf} ')
             if 'spanning-tree portfast edge' in output:
-                print(f'portfast is enabeld on {intf}')
+                print(f'Portfast Is Enabeld On {intf}')
             else:
-                print('portfast is disabeld.')
+                print(f'portfast Is Not Enabled On {intf}.')
         connection.save_config()
         print(f'Configuration Saved On {name}.')
     except Exception as e :

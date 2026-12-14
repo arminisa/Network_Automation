@@ -1,6 +1,6 @@
 from netmiko import ConnectHandler
 from devices import SW_list, SW3_commands, SW4_commands, vlans
-def conf_HSRP(name, params, ):
+def conf_HSRP(name, params ):
     connection = None
     try :
         print(80*'=')
@@ -12,7 +12,7 @@ def conf_HSRP(name, params, ):
         connection.send_config_set(vlans)
         if name == 'SW-3' :
             connection.send_config_set(SW3_commands)
-        if name == 'SW-4':
+        elif name == 'SW-4':
             connection.send_config_set(SW4_commands)
         print(connection.send_command('show vlan brief'))
         print(80*'*')
