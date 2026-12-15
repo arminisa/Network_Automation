@@ -123,7 +123,9 @@ It executes the automation modules in the following order:
 1. Access Port Configuration
 2. Trunk Port Configuration
 3. HSRP Configuration
-4. OSPF Configuration
+4. ![HSRP Verification](images/conf_hsrp.png)
+5. OSPF Configuration
+6. ![HSRP Verification](images/conf_ospf.png)
 
 Exception handling is implemented to detect errors and stop the automation workflow when an unhandled error occurs.
 
