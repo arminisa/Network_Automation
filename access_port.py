@@ -21,6 +21,7 @@ def conf_access_ports(name, params, interfaces):
         print(f'Configuration Saved On {name}.')
     except Exception as e :
         print(f'An error has occured ! : {e}')
+        raise
     finally:
         if connection:
             connection.disconnect()

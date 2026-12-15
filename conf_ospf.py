@@ -15,6 +15,7 @@ def conf_ospf(name, params):
         print(80*'=')
     except Exception as e:
         print(f'An error has occured : {e}')
+        raise
     finally:
         if connection:
             connection.disconnect()
@@ -22,4 +23,5 @@ def main ():
     for name, params in router_list.items():
         conf_ospf(name, params) 
 if __name__ == '__main__':
-    main ()       
+    main ()
+    

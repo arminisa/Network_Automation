@@ -21,6 +21,7 @@ def conf_HSRP(name, params ):
 
     except Exception as e :
         print(f'An error has occured: {e}')
+        raise
     finally:
         if connection:
             connection.disconnect()
@@ -30,3 +31,4 @@ def main ():
         conf_HSRP(name, params)
 if __name__ == '__main__':
     main()
+    

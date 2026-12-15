@@ -5,25 +5,27 @@ from conf_ospf import main as run_ospf
 
 
 def main():
+    phases =[ ('Access ports', run_access),
+             ('Trunk Ports', run_trunk),
+             ('HSRP', run_hsrp),
+             ('OSPF', run_ospf)]
+    
     print('='*80)
     print('Start Of Network Automation')
     print('='*80)
-    try:
-        print('Configuring Phase 1 of 4 (Access, Portfast ....)')
-        run_access()
-    
-        print('Configuring Phase 2 of 4 (Trunk ....)')
-        run_trunk()
 
-        print('Configuring Phase 3 of 4 (HSRP) ... ')
-        run_hsrp()
+    for number, (phase_name, phase_function) in enumerate(phases, start=1):
+        print(f'Starting phase {number}: {phase_name}')
+        try:
+            phase_function()
+            print(f'Phase {number}: {phase_name} Completed')
+        except Exception as e :
+            print(f'Phase {number}: {phase_name} Failed: {e}')
+            print('Network Automation Stopped.')
+            return
+    print('All Phases Completed Successfully')
+    print('='*80)
 
-        print('Configuring Phase 4 of 4 (OSPF)')
-        run_ospf()
-        
-        print('All of the phase are successfully configured')
-        print('='*80)
-    except Exception as e :
-        print(f'An error has occured : {e}')
 if __name__ == '__main__':
     main()
+    
